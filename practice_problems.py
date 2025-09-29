@@ -14,8 +14,19 @@ Output: False
 
 def has_duplicates(product_ids):
     # Your implementation here
-    pass
-
+    seen = set()
+    for product_id in product_ids:
+        if product_id in seen:
+            return True
+        seen.add(product_id)
+    return False
+'''
+I used a set because it has fast lookups and duplication prevention 
+already as well as being memory efficient. When a duplicate is found it will return
+earlier rather than going through the entire list, the runtime is then less than
+the length of the list. This may find that the first two elements are duplicates, a duplicate in the middle,
+no duplicates, or the end of the set is a duplicate. Either way once a duplicate
+is found the function terminates'''
 
 """
 Problem 2: Order Manager
@@ -33,15 +44,21 @@ task_queue.remove_oldest_task() → "Email follow-up"
 class TaskQueue:
     def __init__(self):
         # Your initialization here
-        pass
+        self.tasks = []
 
     def add_task(self, task):
-        pass
+        self.tasks.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if not self.tasks:
+            return None
+        return self.tasks.pop(0)
 
-
+'''
+I chose a list becuase it allows me to add items to the end and the beginning
+the add_task() operation will append and takes a short amount of time,
+remove_oldest_task() uses pop that takes a bit more time because all elements get
+shifted. I chose this over a linked list because it is removing the oldest task only'''
 """
 Problem 3: Unique Value Counter
 
@@ -57,10 +74,16 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.seen = set()
 
     def add(self, value):
-        pass
+        self.seen.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.seen)
+
+'''
+I chose a set because it automatically handles duplicates and has an average runtime
+for adding values and checking is they were already there
+the add operation does a single set insertion and get_unique_count()
+uses the sets length making it effective for tracking unique values'''
